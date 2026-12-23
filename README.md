@@ -1,24 +1,17 @@
-# Now Assist partner workshop
+# Now Assist AI agent and workflow catalog
 
-[Open the interactive catalog](https://leeonpassi.github.io/Now-Assist-AI-Agents-list/) in your browser. For offline workshops, [download the HTML file](https://github.com/leeonpassi/Now-Assist-AI-Agents-list/releases/latest/download/index.html).
+[Browse the full catalog](https://leeonpassi.github.io/Now-Assist-AI-Agents-list/) · [Download an offline copy](https://github.com/leeonpassi/Now-Assist-AI-Agents-list/releases/latest/download/index.html)
 
-Choose IT operations, change risk, customer service, cybersecurity, employee service, AI governance or IT visibility. Start with the buyer’s question, explore three suggested workflows and agree on a measure of success. Combine selections across topics and download a Markdown workshop brief with partner, customer and platform-owner next steps.
+Browse in source order or switch to a compact list. Search names, descriptions and notes. Filter by application, workflow, mapped or unmapped agent, Standard or Voice. Matching workflows also appear when a nested agent matches. Open a name to see the full description and related entries.
 
-**Show all** opens the full directory. Search includes agent descriptions. The shortlist stays in the current tab and clears on reload. No credentials or customer details are required.
+## Make your own edition
 
-## Coverage and limits
+Star entries for quick access. Choose **Customize** to edit a name, application, description, notes or agent mapping. Use **Add entry** for a new agent or workflow. **Customized** shows changes. Restore individual originals from the editor. Remove dependent mappings before deleting a custom workflow.
 
-This independent guide uses the [upstream Australia Patch 3 snapshot](https://github.com/vwchen/Now-Assist-AI-Agents-list). The supplied HTML contains 67 workflow blocks, 125 nested agent cards and 124 unmapped agent entries. Cards are appearances, not a distinct-agent count. The workshop recommendations are editorial. Check entitlements, release, active workflows and permissions before promising a demonstration.
+Changes are local to your browser when storage is available. **Download my catalog** creates a standalone HTML file with the entire list, edits, stars and notes. Review your copy before sharing. Keep confidential information out of the catalog. Browser edits do not modify the public site.
 
-The [original HTML](agentic_workflow_mapping_AP3_public.html) remains unchanged. Upstream has no explicit license listed. This fork adds no new license to upstream material.
+## Source and build
 
-## Maintenance
+The [original HTML](agentic_workflow_mapping_AP3_public.html) matches the [upstream Australia Patch 3 file](https://github.com/vwchen/Now-Assist-AI-Agents-list). Its headline reports 134 mapped agents and 253 total agents. The actual markup includes 67 workflows, 125 mapped agent appearances and 124 unmapped entries. We retain repeated appearances and display blank application names as Unspecified. Upstream lists no explicit license. This fork adds no license to its material.
 
-Edit partner guidance in `partner.html.in` and run `python3 build.py` to regenerate `index.html`. Review count assertions when updating the upstream snapshot. Test all seven priorities, search, shortlist deduplication and the exported brief before release.
-
-## Design references
-
-- [Basanos](https://github.com/leojacinto/project-basanos) frames governance around decision ownership across systems.
-- [Khepri](https://github.com/leojacinto/project-khepri) organizes reusable agent definitions in a scoped SDK project.
-- [Sybil](https://github.com/leojacinto/project-sybil) compares implementation paths against a shared business specification.
-- [AI Learning Day](https://github.com/leojacinto/AILearningDay) documents a browser-accessible experience and the architecture that supports it.
+Run `python3 build.py` to regenerate index.html from the original and catalog.html.in. Review counts when changing the source release. GitHub Pages serves the repository root on main.

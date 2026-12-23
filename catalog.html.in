@@ -1,0 +1,124 @@
+<!doctype html>
+<html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Now Assist | AI agent & workflow catalog</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f4f6fa;color:#142d41;font:15px/1.5 system-ui;overflow-wrap:anywhere}
+header{background:linear-gradient(115deg,#0b223b,#104657);color:white}main,section{margin:auto;max-width:1280px;padding:26px 4%}
+.row,nav,summary{display:flex;align-items:center;gap:10px;flex-wrap:wrap}section>.row{justify-content:space-between}
+strong{color:#86ebcf;letter-spacing:2px;font-size:13px}h1{font-size:clamp(28px,4vw,44px);letter-spacing:-.04em;margin:18px 0}
+input,select,textarea,button{font:inherit;border:1px solid #c8d3df;border-radius:9px;background:white;color:inherit;padding:10px 13px;max-width:100%;min-width:0}button,summary{cursor:pointer;font-weight:600}button:hover{border-color:#038377;background:#edfff8;color:#075847}
+header button,.primary{background:#8ceaca;color:#08383b;border:none}#q{flex:2;min-width:min(280px,100%);color:#163347;padding:15px}select{flex:1;color:#163347;height:54px}
+nav{gap:6px}nav button{border-color:transparent;background:none}button[aria-pressed=true]{background:#123951;color:white}
+#bar{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;margin:20px 0;color:#486278}
+#list{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(335px,100%),1fr));gap:14px;align-items:start}
+article,dialog{background:white;border:1px solid #dae2ea;border-radius:14px;padding:18px;box-shadow:0 3px 6px #10294405}
+article{display:flex;flex-direction:column;min-height:258px}small{color:#516b7e;font-size:13px}b{font-size:12px;color:#086657;background:#dcf7ee;border-radius:6px;padding:4px 8px}b.w{background:#e9e6ff;color:#514696}
+.star{margin-left:auto;border:none;padding:0 6px;font-size:22px;color:#906100}summary{display:block;font-size:18px;line-height:1.35;margin:10px 0}summary:after{content:' ＋';color:#087967}details[open] summary:after{content:' −'}
+p{white-space:pre-line;margin:10px 0;color:#415a6b}details:not([open])>p{display:none}.excerpt{display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:3;overflow:hidden;margin:0 0 14px}details[open]+.excerpt{display:none}
+.edit{margin-top:auto;align-self:start}article button:not(.star){font-size:14px;padding:5px 8px;color:#00675e}
+#list.compact{display:block}.compact article{min-height:0;margin:6px 0;padding:12px}.compact .excerpt{display:none}.compact summary{font-size:16px}
+dialog{width:min(550px,94%)}dialog::backdrop{background:#001a30aa}label{display:block;margin-bottom:15px}form input,textarea{width:100%;display:block}footer{margin:30px 0;color:#486278;font-size:14px}a{color:#00675e}
+@media(max-width:640px){select{flex:auto;width:100%}main,section{padding:18px 4%}nav button{padding:7px;font-size:14px}article{min-height:0}}
+</style>
+<header><section><div class="row"><strong>NOW ASSIST &nbsp; / &nbsp; AUSTRALIA PATCH 3</strong><button id="share">Download my catalog ↓</button></div>
+<h1>AI agent &amp; workflow catalog</h1>
+<div class="row"><input id="q" type="search" aria-label="Search catalog" placeholder="Search names, descriptions or notes"><select id="app" aria-label="Application"><option value="">All applications</option></select><select id="type" aria-label="Agent type"><option value="">All types</option><option>Standard</option><option>Voice</option></select></div></section></header>
+<main><nav aria-label="Catalog views"></nav>
+<div id="bar"><span id="count" role="status"></span><div class="row"><button id="clear">Clear filters</button><button id="layout">List view</button><button id="new">+ Add entry</button></div></div>
+<div id="list"></div>
+<footer>Edits and stars stay in this browser when storage is available. Download a standalone copy to keep or share your changes, including notes. <span id="warn"></span>
+<details><summary>About the source and counts</summary>Australia Patch 3 · <a href="https://github.com/vwchen/Now-Assist-AI-Agents-list">Original catalog</a>. The source headline reports 134 mapped agents and 253 total agents. The file contains 67 workflows, 125 mapped agent appearances and 124 unmapped entries. Each appearance is preserved in source order. Unspecified means the source has a blank application name. This independent directory does not indicate licensing or availability on your instance.</details></footer></main>
+<dialog><form><h2>Customize entry</h2><label>Name<input name="title" required maxlength="300"></label><label>Application<input name="app" list="apps"></label><datalist id="apps"></datalist><label>Type<select name="kind"><option>Workflow</option><option>Standard</option><option>🎙 Voice</option></select></label><label>Workflow<select name="parent"><option value="">Unmapped</option></select></label><label>Description<textarea rows="5" name="desc"></textarea></label><label>Personal notes<textarea rows="3" name="notes"></textarea></label><div class="row"><button class="primary">Save changes</button><button type="button" id="cancel">Cancel</button><button type="button" id="restore">Restore original</button></div></form></dialog>
+<script type="application/json" id="source">CATALOG_DATA</script>
+<script type="application/json" id="custom">{}</script>
+<script>
+const $=s=>document.querySelector(s), original=JSON.parse($('#source').textContent), seed=JSON.parse($('#custom').textContent)
+const key='ap3.catalog.'+(seed.id||'public'), list=$('#list'),app=$('#app'),q=$('#q'),type=$('#type'),dialog=$('dialog'),f=$('form').elements
+let state=seed,tab=0,editing,rows
+try{state=JSON.parse(localStorage.getItem(key))||seed}catch{}
+state.changes??={};state.stars??=[];state.next??=original.length
+function save(){
+ try{localStorage.setItem(key,JSON.stringify(state))}catch{$('#warn').textContent='Storage unavailable. Download before leaving.'}
+ refresh()
+}
+function el(tag,text,into,fn){
+ const n=document.createElement(tag);n.textContent=text;into.append(n);if(fn)n.onclick=fn;return n
+}
+const wf=r=>r.kind==='Workflow', children=i=>rows.filter(r=>r.parent===i),star=i=>state.stars.includes(i)
+function refresh(){
+ rows=Array.from({length:state.next},(_,i)=>({...original[i],...state.changes[i],i})).filter(r=>r.title)
+ const old=app.value
+ app.length=1;$('#apps').replaceChildren()
+ for(const a of [...new Set(rows.map(r=>r.app||'Unspecified'))].sort()){
+ app.add(new Option(a,a));$('#apps').append(new Option(a,a))}
+ app.value=old; if(app.selectedIndex<0)app.selectedIndex=0
+ render()
+}
+function render(){
+ const views=[['All',()=>true],['Workflows',wf],['Mapped agents',r=>r.parent!=null],['Unmapped agents',r=>!wf(r)&&r.parent==null],['★ Saved',r=>star(r.i)],['Customized',r=>!!state.changes[r.i]]]
+ $('nav').replaceChildren()
+ views.forEach(([name,test],i)=>el('button',name+'  '+rows.filter(test).length,$('nav'),()=>{tab=i;if(i===1)type.value='';render()}).setAttribute('aria-pressed',i===tab))
+ const match=r=>(!type.value||r.kind.includes(type.value))&&[r.title,r.app,r.desc,r.notes,r.kind].join(' ').toLowerCase().includes(q.value.trim().toLowerCase())
+ const show=rows.filter(r=>views[tab][1](r)&&(!app.value||app.value===(r.app||'Unspecified'))&&(match(r)||(wf(r)&&children(r.i).some(match))))
+ $('#count').textContent=show.length?show.length+' entries · Select a name for details':'No matches. Clear filters or try another search.'
+ list.replaceChildren()
+ for(const r of show){
+ const i=r.i,a=el('article','',list),line=el('div','',a);line.className='row'
+ el('b',r.kind,line).className=wf(r)?'w':''
+ el('small',wf(r)?children(i).length+' mapped':r.parent==null?'Unmapped':'Mapped',line)
+ const btn=el('button',star(i)?'★':'☆',line,()=>{state.stars=star(i)?state.stars.filter(x=>x!==i):state.stars.concat(i);save()})
+ btn.className='star';btn.setAttribute('aria-label',(star(i)?'Unsave ':'Save ')+r.title)
+ el('small',r.app||'Unspecified',a)
+ const d=el('details','',a);el('summary',r.title,d);el('p',r.desc,d)
+ if(r.notes)el('p','Notes · '+r.notes,d)
+ const related=wf(r)?children(i):rows.filter(x=>x.i===r.parent)
+ if(related.length)el('h4',wf(r)?'Mapped agents':'Parent workflow',d)
+ for(const x of related){el('b',x.kind,d);el('h4',x.title,d);el('p',x.desc,d);el('button','Customize entry',d,()=>edit(x))}
+ el('p',r.desc,a).className='excerpt'
+ el('button',state.changes[i]?'Edit customization':'Customize',a,()=>edit(r)).className='edit'
+ }
+}
+
+function edit(r){
+ editing=r.i
+ for(const k of ['title','app','desc','kind','notes'])f[k].value=r[k]??''
+ f.kind.disabled=editing!=null
+ f.parent.length=1
+ for(const w of rows.filter(wf))f.parent.add(new Option(w.title,w.i))
+ f.parent.value=r.parent??''
+ f.kind.onchange=()=>{f.parent.disabled=f.kind.value==='Workflow'}
+ f.kind.onchange()
+ $('#restore').hidden=!state.changes[editing]
+ $('#restore').textContent=original[editing]?'Restore original':'Remove added entry'
+ $('#restore').disabled=editing!=null&&children(editing).length>0&&!original[editing]
+ dialog.showModal()
+}
+$('form').onsubmit=e=>{
+ e.preventDefault()
+ if(!f.title.value.trim())return
+ const i=editing??state.next++
+ state.changes[i]={title:f.title.value,app:f.app.value,kind:f.kind.value,parent:f.parent.disabled||!f.parent.value?null:Number(f.parent.value),desc:f.desc.value,notes:f.notes.value}
+ dialog.close();tab=5;reset()
+}
+$('#restore').onclick=()=>{
+ if(!confirm('Discard your changes to this entry?'))return
+ delete state.changes[editing];dialog.close();tab=0;reset()
+}
+$('#cancel').onclick=()=>dialog.close()
+$('#new').onclick=()=>edit({kind:'Standard'})
+function reset(){q.value=type.value=app.value='';save();window.scrollTo(0,0)}
+$('#clear').onclick=()=>{tab=0;reset()}
+$('#layout').onclick=e=>{e.target.textContent=list.classList.toggle('compact')?'Card view':'List view'}
+q.oninput=app.onchange=type.onchange=render
+$('#share').onclick=()=>{
+ const doc=document.documentElement.cloneNode(true)
+ for(const s of ['#list','nav','#apps','#count','#warn'])doc.querySelector(s).replaceChildren()
+ for(const s of ['#app','[name=parent]'])doc.querySelector(s).length=1
+ doc.querySelector('form').reset()
+ doc.querySelector('#custom').textContent=JSON.stringify({...state,id:Date.now()}).replaceAll('<','\\u003c')
+ const link=document.createElement('a')
+ link.href=URL.createObjectURL(new Blob(['<!doctype html>',doc.outerHTML],{type:'text/html;charset=utf-8'}))
+ link.download='now-assist-catalog.html';link.click();setTimeout(()=>URL.revokeObjectURL(link.href),30000)
+}
+refresh()
+</script></html>
