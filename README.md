@@ -1,27 +1,24 @@
-#  Now Assist AI Agents Catalog
+# Now Assist partner workshop
 
-> **Release:** Australia Patch 3 (AP3) | Count: **Applications:** 27 | **Agentic Workflows:** 67 | **Workflow-Mapped Agents:** 134 | **Orphan Agents:** 124
+[Download the interactive catalog](https://github.com/leeonpassi/Now-Assist-AI-Agents-list/releases/latest/download/index.html) and open it in a browser. The single HTML file works offline.
 
-**[Launch Interactive AI Agents Catalog](https://htmlpreview.github.io/?https://github.com/javerthl/Now-Assist-AI-Agents-list/blob/main/agentic_workflow_mapping_AP3_public.html)**
+Choose IT operations, change risk, customer service, cybersecurity, employee service, AI governance or IT visibility. Start with the buyer’s question, explore three suggested workflows and agree on a measure of success. Combine selections across topics and download a Markdown workshop brief with partner, customer and platform-owner next steps.
 
-An interactive web directory showcasing a curated list of **ServiceNow AI Agents**. Built as a single-page HTML application, this repository lets you easily browse, filter, and search ServiceNow's catalog of out-of-box AI agents and their capabilities.
+**Show all** opens the full directory. Search includes agent descriptions. The shortlist stays in the current tab and clears on reload. No credentials or customer details are required.
 
-> [!NOTE]
-> Most of ServiceNow's out-of-box AI Agents operate as part of broader **agentic workflows**. AI Agents designed to operate independently are categorized as **"Orphan agents."**
+## Coverage and limits
 
-##  Catalog Features
+This independent guide uses the [upstream Australia Patch 3 snapshot](https://github.com/vwchen/Now-Assist-AI-Agents-list). The supplied HTML contains 67 workflow blocks, 125 nested agent cards and 124 unmapped agent entries. Cards are appearances, not a distinct-agent count. The workshop recommendations are editorial. Check entitlements, release, active workflows and permissions before promising a demonstration.
 
-* **Real-Time Search:** Filter workflows and AI agents instantly by keyword.
-* **Application Sidebar:** Jump straight to any of the **27 ServiceNow applications** or the **Orphan Agents** section.
-* **Interactive Accordions:** Expand or collapse all sections at once, or click individual agent cards to inspect full system descriptions and capabilities.
+The [original HTML](agentic_workflow_mapping_AP3_public.html) remains unchanged. Upstream has no explicit license listed. This fork adds no new license to upstream material.
 
-##  How to View
+## Maintenance
 
-* **Option 1: View Online (1-Click)**  
-  Click the **[Launch Interactive Catalog]([https://github.io](https://github.com/javerthl/Now-Assist-AI-Agents-list/blob/main/agentic_workflow_mapping_AP3_public.html))** button above to render the HTML directly in your browser via GitHub HTML Preview.
-* **Option 2: Run Locally**  
-  Download `agentic_workflow_mapping_AP3_public.html` from this repository and open it in any web browser.
+Edit partner guidance in `partner.html.in` and run `python3 build.py` to regenerate `index.html`. Review count assertions when updating the upstream snapshot. Test all seven priorities, search, shortlist deduplication and the exported brief before release.
 
-##  Additional Resources
+## Design references
 
-For official configuration guides and architectural details, view the [ServiceNow AI Agent Documentation](https://www.servicenow.com/docs/r/intelligent-experiences/ai-agent-landing-page.html).
+- [Basanos](https://github.com/leojacinto/project-basanos) frames governance around decision ownership across systems.
+- [Khepri](https://github.com/leojacinto/project-khepri) organizes reusable agent definitions in a scoped SDK project.
+- [Sybil](https://github.com/leojacinto/project-sybil) compares implementation paths against a shared business specification.
+- [AI Learning Day](https://github.com/leojacinto/AILearningDay) documents a browser-accessible experience and the architecture that supports it.
