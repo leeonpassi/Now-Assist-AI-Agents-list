@@ -39,7 +39,7 @@ b,b.w{background:#f3f4f6;color:#032d42;border-left:4px solid #52b8ff}b.w{border-
 <h1><span>AI agents</span> and workflows</h1>
 <div id="editions"><button data-src="ap3">Original list · Australia Patch 3</button><button data-src="australia">Australia docs</button><button data-src="brazil">Brazil docs</button></div>
 <div class="row"><input id="q" type="search" aria-label="Search catalog" placeholder="Search names, descriptions or notes"><select id="app" aria-label="Application"><option value="">All applications</option></select><select id="type" aria-label="Agent type"><option value="">All types</option><option>Standard</option><option>Voice</option></select></div><p id="scope"></p></section></header>
-<main><nav aria-label="Catalog views"></nav>
+<main><div class="row" style="margin-bottom:16px"><select id="persona" aria-label="Persona" style="max-width:260px"><option value="">All personas</option></select><small>Suggested matches by product and task, inspired by the AI Gallery.</small></div><nav aria-label="Catalog views"></nav>
 <div id="bar"><span id="count" role="status"></span><div class="row"><button id="clear">Clear filters</button><button id="layout">List view</button><button id="new">+ Add entry</button></div></div>
 <div id="list"></div>
 <footer><a href="https://www.servicenow.com/docs/r/intelligent-experiences/ai-agent-landing-page.html">ServiceNow AI agents library ↗</a> · The AI Gallery may require sign-in. Edits and stars stay in this browser when storage is available. Download a standalone copy to keep or share your changes, including notes. <span id="warn"></span>
@@ -93,6 +93,22 @@ function facts(r,d){
  if(value){el('b',label,d);el('p',value,d)}
  }
 }
+const persona=$('#persona')
+const patterns={
+ 'Creator/Developer':/creator|developer|artifact creation|theme builder|ui generation|app life cycle|atf troubleshooting|platform ai|script generation|automation center|workflow data fabric|integration hub/i,
+ 'Product Manager':/strategic portfolio|project |product catalog|product manager|roadmap|product backlog/i,
+ 'Finance Ops':/accounts payable|procurement|invoice|fraud|supplier|finance|financial services|purchase order/i,
+ 'Security Analyst':/security|governance, risk|risk suggestion|regulatory alert|vulnerabilit|servicenow vault|acl explainer/i,
+ 'HR Support Agent':/\bhr\b|hrsd|tuition|human resources|employee service|universal request|successfactors/i,
+ 'Customer Support Agent':/customer service|customer support|complaint|customer success|customer 360|customer interaction|case triage|ticket creation|field service/i,
+ 'IT Support Agent':/it service management|it operations|itom|itsm|aiops|cmdb|universal request|service desk|incident|password reset|account unlock|observability|monitoring|mid server|ai agents for acc|end-user experience/i,
+ 'Employee':/employee experience|workplace|reservation|employee details|requestor|catalog request|password reset|tuition|case retriever|record management/i,
+ 'Customer':/order management|customer self|case status|create case|document and visual|corrective action|work order creation|customer 360|complaint/i,
+ 'Sales Support Agent':/sales |cpq|opportunity|quote |meeting preparation|account search|pitch deck/i
+}
+for(const name of Object.keys(patterns))persona.add(new Option(name,name))
+persona.onchange=render
+function relevant(r){return !persona.value||patterns[persona.value].test(r.app+' '+r.title)}
 let family='ap3',filter=0
 function selectFamily(next){
  family=next;filter=0;tab=0;q.value=app.value=type.value=''
@@ -110,7 +126,7 @@ function directory(){
  const options=[['All references',()=>true],['Page ID absent from '+(other==='brazil'?'Brazil':'Australia'),r=>!ids.has(r.id)],['In both indexes',r=>ids.has(r.id)]]
  $('nav').replaceChildren();list.replaceChildren()
  options.forEach(([label,test],i)=>el('button',label+' · '+rows.filter(test).length,$('nav'),()=>{filter=i;directory()}).setAttribute('aria-pressed',i===filter))
- const show=rows.filter(r=>options[filter][1](r)&&(!app.value||r.app===app.value)&&(!type.value||r.kind===type.value)&&[r.title,r.app,r.roles,r.access,...r.tools,examples[r.id]].join(' ').toLowerCase().includes(q.value.trim().toLowerCase()))
+ const show=rows.filter(r=>relevant(r)&&options[filter][1](r)&&(!app.value||r.app===app.value)&&(!type.value||r.kind===type.value)&&[r.title,r.app,r.roles,r.access,...r.tools,examples[r.id]].join(' ').toLowerCase().includes(q.value.trim().toLowerCase()))
  $('#count').textContent=show.length+' reference pages · Open a name for roles and tools'
  for(const r of show){
  const a=el('article','',list)
@@ -137,7 +153,7 @@ function render(){
  $('nav').replaceChildren()
  views.forEach(([name,test],i)=>el('button',name+'  '+rows.filter(test).length,$('nav'),()=>{tab=i;if(i===1)type.value='';render()}).setAttribute('aria-pressed',i===tab))
  const match=r=>(!type.value||r.kind.includes(type.value))&&[r.title,r.app,r.desc,r.notes,r.kind].join(' ').toLowerCase().includes(q.value.trim().toLowerCase())
- const show=rows.filter(r=>views[tab][1](r)&&(!app.value||app.value===(r.app||'Unspecified'))&&(match(r)||(wf(r)&&children(r.i).some(match))))
+ const show=rows.filter(r=>relevant(r)&&views[tab][1](r)&&(!app.value||app.value===(r.app||'Unspecified'))&&(match(r)||(wf(r)&&children(r.i).some(match))))
  $('#count').textContent=show.length?show.length+' entries · Select a name for details':'No matches. Clear filters or try another search.'
  list.replaceChildren()
  for(const r of show){
@@ -194,7 +210,7 @@ $('#restore').onclick=()=>{
 }
 $('#cancel').onclick=()=>dialog.close()
 $('#new').onclick=()=>edit({kind:'Standard'})
-function reset(){q.value=type.value=app.value='';save();window.scrollTo(0,0)}
+function reset(){persona.value=q.value=type.value=app.value='';save();window.scrollTo(0,0)}
 $('#clear').onclick=()=>{filter=0;tab=0;reset()}
 $('#layout').onclick=e=>{e.target.textContent=list.classList.toggle('compact')?'Card view':'List view'}
 q.oninput=app.onchange=type.onchange=render

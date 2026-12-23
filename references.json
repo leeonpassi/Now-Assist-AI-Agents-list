@@ -906,7 +906,7 @@
     {
       "id": "grc-control-objective-change-agent-ai-agent",
       "title": "Control objective change AI agent",
-      "app": "Governance",
+      "app": "Governance, Risk, and Compliance",
       "kind": "Standard",
       "roles": "sn_grc_sharegenai.compliance_library_aiagent_user",
       "access": "sn_compliance.manager, sn_grc_sharegenai.compliance_library_aiagent_user",
@@ -919,7 +919,7 @@
     {
       "id": "grc-issue-action-plan-ai-agent",
       "title": "Issue action plan AI agent",
-      "app": "Governance",
+      "app": "Governance, Risk, and Compliance",
       "kind": "Standard",
       "roles": "sn_grc_genai.issue_aiagent_user",
       "access": "sn_grc.business_user, See source for role ID, sn_grc.compliance_assurance_business_user, sn_grc_genai.issue_aiagent_user, sn_grc.user, snc_required_script_writer_permission",
@@ -932,7 +932,7 @@
     {
       "id": "grc-remediation-tasks-ai-agent",
       "title": "Remediation tasks AI agent",
-      "app": "Governance",
+      "app": "Governance, Risk, and Compliance",
       "kind": "Standard",
       "roles": "sn_grc_genai.issue_aiagent_user",
       "access": "sn_grc.business_user, See source for role ID, sn_grc.compliance_assurance_business_user, sn_grc_genai.issue_aiagent_user, sn_grc.user, snc_required_script_writer_permission",
@@ -945,7 +945,7 @@
     {
       "id": "grc-report-a-grc-issue-ai-agent",
       "title": "Report a GRC issue AI agent",
-      "app": "Governance",
+      "app": "Governance, Risk, and Compliance",
       "kind": "Standard",
       "roles": "sn_grc_genai.issue_aiagent_user",
       "access": "sn_grc.issue_employee_user, sn_grc.business_user, sn_grc_genai.issue_aiagent_user, See source for role ID, sn_grc.compliance_assurance_business_user",
@@ -7665,7 +7665,7 @@
     {
       "id": "grc-control-objective-change-agent-ai-agent",
       "title": "Control objective change AI agent",
-      "app": "Governance",
+      "app": "Governance, Risk, and Compliance",
       "kind": "Standard",
       "roles": "sn_grc_sharegenai.compliance_library_aiagent_user",
       "access": "sn_compliance.manager, sn_grc_sharegenai.compliance_library_aiagent_user",
@@ -7678,7 +7678,7 @@
     {
       "id": "grc-issue-action-plan-ai-agent",
       "title": "Issue action plan AI agent",
-      "app": "Governance",
+      "app": "Governance, Risk, and Compliance",
       "kind": "Standard",
       "roles": "sn_grc_genai.issue_aiagent_user",
       "access": "sn_grc.business_user, See source for role ID, sn_grc.compliance_assurance_business_user, sn_grc_genai.issue_aiagent_user, sn_grc.user, snc_required_script_writer_permission",
@@ -7691,7 +7691,7 @@
     {
       "id": "grc-remediation-tasks-ai-agent",
       "title": "Remediation tasks AI agent",
-      "app": "Governance",
+      "app": "Governance, Risk, and Compliance",
       "kind": "Standard",
       "roles": "sn_grc_genai.issue_aiagent_user",
       "access": "sn_grc.business_user, See source for role ID, sn_grc.compliance_assurance_business_user, sn_grc_genai.issue_aiagent_user, sn_grc.user, snc_required_script_writer_permission",
@@ -7704,7 +7704,7 @@
     {
       "id": "grc-report-a-grc-issue-ai-agent",
       "title": "Report a GRC issue AI agent",
-      "app": "Governance",
+      "app": "Governance, Risk, and Compliance",
       "kind": "Standard",
       "roles": "sn_grc_genai.issue_aiagent_user",
       "access": "sn_grc.issue_employee_user, sn_grc.business_user, sn_grc_genai.issue_aiagent_user, See source for role ID, sn_grc.compliance_assurance_business_user",
@@ -7717,7 +7717,7 @@
     {
       "id": "grc-risk-suggestion-ai-agent",
       "title": "Risk Suggestion AI agent",
-      "app": "Governance",
+      "app": "Governance, Risk, and Compliance",
       "kind": "Standard",
       "roles": "sn_grc_sharegenai.risk_suggestion_aiagent_user",
       "access": "- sn_grc_sharegenai.risk_suggestion_aiagent_user - sn_risk.implementation_manager - sn_risk.manager",

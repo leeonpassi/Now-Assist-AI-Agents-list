@@ -19,7 +19,7 @@ def extract(folder,release):
         tools=cell('Tools')
         kinds=[clean(k) for k in re.findall(r'^- +\*\*([^*]+)\*\*',tools,re.M) if len(k)<45]
         title=clean(fields['title'])
-        area=clean(fields['breadcrumb'].split(',')[0].strip('[')).removesuffix(' AI agents')
+        area=clean((fields['breadcrumb'].split(' AI agents,')[0] if ' AI agents,' in fields['breadcrumb'] else fields['breadcrumb'].split(',')[0]).strip('[')).removesuffix(' AI agents')
         rows.append(dict(id=file.stem,title=title,app=area,kind='Voice' if 'voice-agent' in file.name else 'Standard',
             roles=role('Allowed user roles'),access=role('Data access roles'),tools=list(dict.fromkeys(kinds)),
             date=clean(fields['last_updated'])))
