@@ -25,4 +25,4 @@ for section in source.split('<div class="o-app">')[1:]:
 assert len(data)==316 and sum(x['parent'] is not None for x in data)==125
 assert sum(x['kind']=='Workflow' for x in data)==67
 assert all(x['title'] for x in data)
-Path('index.html').write_text(Path('catalog.html.in').read_text().replace('CATALOG_DATA',json.dumps(data).replace('<',r'\u003c')))
+Path('index.html').write_text(Path('catalog.html.in').read_text().replace('DOC_DATA',json.dumps(json.loads(Path('references.json').read_text())).replace('<',r'<')).replace('CATALOG_DATA',json.dumps(data).replace('<',r'\u003c')))

@@ -1,6 +1,6 @@
 <!doctype html>
 <html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Now Assist | AI agent & workflow catalog</title>
+<title>ServiceNow AI agents and workflows | Australia and Brazil</title>
 <style>
 *{box-sizing:border-box}body{margin:0;background:#f4f6fa;color:#142d41;font:15px/1.5 system-ui;overflow-wrap:anywhere}
 header{background:linear-gradient(115deg,#0b223b,#104657);color:white}main,section{margin:auto;max-width:1280px;padding:26px 4%}
@@ -19,16 +19,33 @@ p{white-space:pre-line;margin:10px 0;color:#415a6b}details:not([open])>p{display
 #list.compact{display:block}.compact article{min-height:0;margin:6px 0;padding:12px}.compact .excerpt{display:none}.compact summary{font-size:16px}
 dialog{width:min(550px,94%)}dialog::backdrop{background:#001a30aa}label{display:block;margin-bottom:15px}form input,textarea{width:100%;display:block}footer{margin:30px 0;color:#486278;font-size:14px}a{color:#00675e}
 @media(max-width:640px){select{flex:auto;width:100%}main,section{padding:18px 4%}nav button{padding:7px;font-size:14px}article{min-height:0}}
+
+body{font-family:"ServiceNow Sans",Arial,sans-serif;background:#f9fafb;color:#032d42}
+header{background:#032d42}strong,h1 span{color:#63df4e}header button,.primary{background:#63df4e;color:#032d42}
+header a{color:white}header .row{justify-content:flex-start}header strong{margin-right:auto}
+#editions{display:flex;flex-wrap:wrap;gap:8px;margin:18px 0}
+#editions button{border:1px solid #fff;background:transparent;color:white}
+#editions [aria-pressed=true]{background:white;color:#032d42}
+button[aria-pressed=true]{background:#032d42}article,dialog{border-radius:20px}
+small,p,a,article button:not(.star),footer,#bar,.star,summary:after{color:#032d42}
+b,b.w{background:#f3f4f6;color:#032d42;border-left:4px solid #52b8ff}b.w{border-color:#7661ff}
+.ref{border-top:1px solid #e5e7eb;padding:12px 0;margin-top:12px}
+.ref a{font-weight:600}#scope{color:white;margin:12px 0 0;max-width:82ch}
+#list.compact .ref{margin:0;border:0;padding:3px 0}
+#list.compact .ref small{display:none}
+[hidden]{display:none!important}
 </style>
-<header><section><div class="row"><strong>NOW ASSIST &nbsp; / &nbsp; AUSTRALIA PATCH 3</strong><button id="share">Download my catalog ↓</button></div>
-<h1>AI agent &amp; workflow catalog</h1>
-<div class="row"><input id="q" type="search" aria-label="Search catalog" placeholder="Search names, descriptions or notes"><select id="app" aria-label="Application"><option value="">All applications</option></select><select id="type" aria-label="Agent type"><option value="">All types</option><option>Standard</option><option>Voice</option></select></div></section></header>
+<header><section><div class="row"><strong>SERVICENOW &nbsp; / &nbsp; INDEPENDENT CATALOG</strong><a href="https://applibrary.service-now.com/ai_gallery?id=ai_gallery_view_all&amp;type=use_case&amp;view=persona&amp;tab=agents&amp;spa=1" target="_blank" rel="noopener noreferrer">AI Gallery by persona ↗</a><button id="share">Download my catalog ↓</button></div>
+<h1><span>AI agents</span> and workflows</h1>
+<div id="editions"><button data-src="ap3">Original list · Australia Patch 3</button><button data-src="australia">Australia docs</button><button data-src="brazil">Brazil docs</button></div>
+<div class="row"><input id="q" type="search" aria-label="Search catalog" placeholder="Search names, descriptions or notes"><select id="app" aria-label="Application"><option value="">All applications</option></select><select id="type" aria-label="Agent type"><option value="">All types</option><option>Standard</option><option>Voice</option></select></div><p id="scope"></p></section></header>
 <main><nav aria-label="Catalog views"></nav>
 <div id="bar"><span id="count" role="status"></span><div class="row"><button id="clear">Clear filters</button><button id="layout">List view</button><button id="new">+ Add entry</button></div></div>
 <div id="list"></div>
-<footer>Edits and stars stay in this browser when storage is available. Download a standalone copy to keep or share your changes, including notes. <span id="warn"></span>
+<footer><a href="https://www.servicenow.com/docs/r/intelligent-experiences/ai-agent-landing-page.html">ServiceNow AI agents library ↗</a> · The AI Gallery may require sign-in. Edits and stars stay in this browser when storage is available. Download a standalone copy to keep or share your changes, including notes. <span id="warn"></span>
 <details><summary>About the source and counts</summary>Australia Patch 3 · <a href="https://github.com/vwchen/Now-Assist-AI-Agents-list">Original catalog</a>. The source headline reports 134 mapped agents and 253 total agents. The file contains 67 workflows, 125 mapped agent appearances and 124 unmapped entries. Each appearance is preserved in source order. Unspecified means the source has a blank application name. This independent directory does not indicate licensing or availability on your instance.</details></footer></main>
 <dialog><form><h2>Customize entry</h2><label>Name<input name="title" required maxlength="300"></label><label>Application<input name="app" list="apps"></label><datalist id="apps"></datalist><label>Type<select name="kind"><option>Workflow</option><option>Standard</option><option>🎙 Voice</option></select></label><label>Workflow<select name="parent"><option value="">Unmapped</option></select></label><label>Description<textarea rows="5" name="desc"></textarea></label><label>Personal notes<textarea rows="3" name="notes"></textarea></label><div class="row"><button class="primary">Save changes</button><button type="button" id="cancel">Cancel</button><button type="button" id="restore">Restore original</button></div></form></dialog>
+<script type="application/json" id="refs">DOC_DATA</script>
 <script type="application/json" id="source">CATALOG_DATA</script>
 <script type="application/json" id="custom">{}</script>
 <script>
@@ -45,8 +62,68 @@ function el(tag,text,into,fn){
  const n=document.createElement(tag);n.textContent=text;into.append(n);if(fn)n.onclick=fn;return n
 }
 const wf=r=>r.kind==='Workflow', children=i=>rows.filter(r=>r.parent===i),star=i=>state.stars.includes(i)
+const docs=JSON.parse($('#refs').textContent)
+const examples={
+ 'access-acl-explainer-ai-agent':'Find out which roles, conditions and scripts control access to a table or field.',
+ 'cpq-quote-ai-agent':'Check catalog products, configure line items and prepare a quote document.',
+ 'grc-risk-suggestion-ai-agent':'Identify risks for an entity using the risk library. External research requires permission.',
+ 'sfa-meeting-preparation-ai-agent':'Prepare a read-only briefing for an upcoming meeting about one opportunity.',
+ 'usem-data-analysis-agent-ai-agent':'Ask about exposure trends across live security records.',
+ 'itsm-change-conflict-assessor-ai-agent':'Check the CI and planned dates for conflicts. The agent asks before updating work notes.'
+}
+const normalize=t=>t.toLowerCase().replace(/( ai)? agent$/,'').replace(/[^a-z0-9]/g,'')
+const byName=new Map()
+for(const family of Object.keys(docs)){
+ for(const r of docs[family]){
+ r.family=family
+ const name=normalize(r.title)
+ if(!byName.has(name))byName.set(name,[])
+ byName.get(name).push(r)
+ }
+}
+function reference(r,node){
+ const box=el('div','',node);box.className='ref'
+ const link=el('a',r.family==='brazil'?'Brazil reference ↗':'Australia reference ↗',box)
+ link.href='https://github.com/ServiceNow/ServiceNowDocs/blob/'+r.family+'/markdown/intelligent-experiences/'+encodeURIComponent(r.id)+'.md'
+ link.target='_blank';link.rel='noopener noreferrer'
+ el('small',' · '+r.date,box)
+}
+function facts(r,d){
+ for(const [label,value] of [['Allowed user roles',r.roles],['Data access roles',r.access],['Tool types',r.tools.join(', ')]]){
+ if(value){el('b',label,d);el('p',value,d)}
+ }
+}
+let family='ap3',filter=0
+function selectFamily(next){
+ family=next;filter=0;tab=0;q.value=app.value=type.value=''
+ for(const b of document.querySelectorAll('[data-src]'))b.setAttribute('aria-pressed',b.dataset.src===family)
+ const base=family==='ap3'
+ $('#new').hidden=!base
+ $('#scope').textContent=base?'Browse the original Now Assist list and customize your copy. Open an agent to see matching documentation.':'ServiceNow Otto · Browse agent reference pages by product, role or tool. Page differences reflect documentation coverage. Check licensing and access on your instance.'
+ q.placeholder=base?'Search names, descriptions or notes':'Search agents, roles and tool types'
+ refresh()
+}
+for(const b of document.querySelectorAll('[data-src]'))b.onclick=()=>selectFamily(b.dataset.src)
+function directory(){
+ const other=family==='brazil'?'australia':'brazil'
+ const ids=new Set(docs[other].map(r=>r.id))
+ const options=[['All references',()=>true],['Page ID absent from '+(other==='brazil'?'Brazil':'Australia'),r=>!ids.has(r.id)],['In both indexes',r=>ids.has(r.id)]]
+ $('nav').replaceChildren();list.replaceChildren()
+ options.forEach(([label,test],i)=>el('button',label+' · '+rows.filter(test).length,$('nav'),()=>{filter=i;directory()}).setAttribute('aria-pressed',i===filter))
+ const show=rows.filter(r=>options[filter][1](r)&&(!app.value||r.app===app.value)&&(!type.value||r.kind===type.value)&&[r.title,r.app,r.roles,r.access,...r.tools,examples[r.id]].join(' ').toLowerCase().includes(q.value.trim().toLowerCase()))
+ $('#count').textContent=show.length+' reference pages · Open a name for roles and tools'
+ for(const r of show){
+ const a=el('article','',list)
+ const line=el('div','',a);line.className='row';el('b',r.kind,line);el('small',r.app,line)
+ const d=el('details','',a);el('summary',r.title,d);facts(r,d)
+ if(examples[r.id])el('p',examples[r.id],a)
+ el('p',r.tools.length?r.tools.join(' · '):'See agent reference for tool details',a).className='excerpt'
+ reference(r,a)
+ }
+}
 function refresh(){
  rows=Array.from({length:state.next},(_,i)=>({...original[i],...state.changes[i],i})).filter(r=>r.title)
+ if(family!=='ap3')rows=docs[family]
  const old=app.value
  app.length=1;$('#apps').replaceChildren()
  for(const a of [...new Set(rows.map(r=>r.app||'Unspecified'))].sort()){
@@ -55,6 +132,7 @@ function refresh(){
  render()
 }
 function render(){
+ if(family!=='ap3')return directory()
  const views=[['All',()=>true],['Workflows',wf],['Mapped agents',r=>r.parent!=null],['Unmapped agents',r=>!wf(r)&&r.parent==null],['★ Saved',r=>star(r.i)],['Customized',r=>!!state.changes[r.i]]]
  $('nav').replaceChildren()
  views.forEach(([name,test],i)=>el('button',name+'  '+rows.filter(test).length,$('nav'),()=>{tab=i;if(i===1)type.value='';render()}).setAttribute('aria-pressed',i===tab))
@@ -70,10 +148,20 @@ function render(){
  btn.className='star';btn.setAttribute('aria-label',(star(i)?'Unsave ':'Save ')+r.title)
  el('small',r.app||'Unspecified',a)
  const d=el('details','',a);el('summary',r.title,d);el('p',r.desc,d)
+ if(original[i]&&!wf(r)){
+ const matches=byName.get(normalize(original[i].title))||[]
+ if(matches.length){
+ el('h4','Related references by original name',d)
+ for(const ref of matches){reference(ref,d);el('p',ref.title+' · '+ref.app,d);facts(ref,d)}
+ }}
  if(r.notes)el('p','Notes · '+r.notes,d)
  const related=wf(r)?children(i):rows.filter(x=>x.i===r.parent)
  if(related.length)el('h4',wf(r)?'Mapped agents':'Parent workflow',d)
- for(const x of related){el('b',x.kind,d);el('h4',x.title,d);el('p',x.desc,d);el('button','Customize entry',d,()=>edit(x))}
+ for(const x of related){el('b',x.kind,d);el('h4',x.title,d);el('p',x.desc,d)
+ if(original[x.i]&&!wf(x)){
+ for(const doc of byName.get(normalize(original[x.i].title))||[])reference(doc,d)
+ }
+ el('button','Customize entry',d,()=>edit(x))}
  el('p',r.desc,a).className='excerpt'
  el('button',state.changes[i]?'Edit customization':'Customize',a,()=>edit(r)).className='edit'
  }
@@ -107,18 +195,18 @@ $('#restore').onclick=()=>{
 $('#cancel').onclick=()=>dialog.close()
 $('#new').onclick=()=>edit({kind:'Standard'})
 function reset(){q.value=type.value=app.value='';save();window.scrollTo(0,0)}
-$('#clear').onclick=()=>{tab=0;reset()}
+$('#clear').onclick=()=>{filter=0;tab=0;reset()}
 $('#layout').onclick=e=>{e.target.textContent=list.classList.toggle('compact')?'Card view':'List view'}
 q.oninput=app.onchange=type.onchange=render
 $('#share').onclick=()=>{
  const doc=document.documentElement.cloneNode(true)
  for(const s of ['#list','nav','#apps','#count','#warn'])doc.querySelector(s).replaceChildren()
  for(const s of ['#app','[name=parent]'])doc.querySelector(s).length=1
- doc.querySelector('form').reset()
+ doc.querySelector('form').reset();doc.querySelector('#list').className='';doc.querySelector('#layout').textContent='List view'
  doc.querySelector('#custom').textContent=JSON.stringify({...state,id:Date.now()}).replaceAll('<','\\u003c')
  const link=document.createElement('a')
  link.href=URL.createObjectURL(new Blob(['<!doctype html>',doc.outerHTML],{type:'text/html;charset=utf-8'}))
  link.download='now-assist-catalog.html';link.click();setTimeout(()=>URL.revokeObjectURL(link.href),30000)
 }
-refresh()
+selectFamily('ap3')
 </script></html>
