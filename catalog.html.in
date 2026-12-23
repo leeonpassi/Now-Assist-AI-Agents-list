@@ -34,17 +34,34 @@ b,b.w{background:#f3f4f6;color:#032d42;border-left:4px solid #52b8ff}b.w{border-
 #list.compact .ref{margin:0;border:0;padding:3px 0}
 #list.compact .ref small{display:none}
 [hidden]{display:none!important}
+
+.top{background:white;padding-block:16px;gap:20px}
+.top strong{color:#032d42;margin-right:auto;letter-spacing:.08em}
+.top a{text-decoration:none;font-weight:600}
+header{background:linear-gradient(110deg,#132f40 0%,#225047 58%,#417747);color:white}
+header strong{color:white;background:#102b35a8;border-radius:4px;display:inline-block;padding:5px 10px;font-size:11px;letter-spacing:.08em}
+h1{margin:6px 0 20px;font-size:clamp(36px,5vw,62px);line-height:1.12}
+.release{margin-left:auto;font-weight:bold}.release select{margin-left:8px;border-radius:30px;padding:0 18px}
+#share,button.primary{color:#032d42;background:#87df64;border:none;border-radius:40px;font-weight:bold;padding:12px 20px}
+#scope{font-size:14px}#workflow{max-width:360px}
+nav button,article button,#bar button{border-radius:28px}
+b.fresh{background:#dff8d6;border:0}.people{margin:0 0 12px;display:block;font-weight:600}
+article:has(details[open]){border-color:#417747;box-shadow:0 4px 20px #032d4215}
+article details h4{margin:18px 0 5px}article details button{margin:3px 3px 5px 0;text-align:left}
+ul{padding-left:20px}li{margin:5px 0}
+.compact .people{margin-bottom:4px}
+@media(max-width:680px){.release{margin:0 0 12px;width:100%}.release select{width:70%}.top{gap:12px;font-size:13px}#workflow,#persona{flex-basis:100%;max-width:100%!important}}
 </style>
-<header><section><div class="row"><strong>SERVICENOW &nbsp; / &nbsp; INDEPENDENT CATALOG</strong><a href="https://applibrary.service-now.com/ai_gallery?id=ai_gallery_view_all&amp;type=use_case&amp;view=persona&amp;tab=agents&amp;spa=1" target="_blank" rel="noopener noreferrer">AI Gallery by persona ↗</a><button id="share">Download my catalog ↓</button></div>
-<h1><span>AI agents</span> and workflows</h1>
-<div id="editions"><button data-src="ap3">Original list · Australia Patch 3</button><button data-src="australia">Australia docs</button><button data-src="brazil">Brazil docs</button></div>
-<div class="row"><input id="q" type="search" aria-label="Search catalog" placeholder="Search names, descriptions or notes"><select id="app" aria-label="Application"><option value="">All applications</option></select><select id="type" aria-label="Agent type"><option value="">All types</option><option>Standard</option><option>Voice</option></select></div><p id="scope"></p></section></header>
-<main><div class="row" style="margin-bottom:16px"><select id="persona" aria-label="Persona" style="max-width:260px"><option value="">All personas</option></select><small>Suggested matches by product and task, inspired by the AI Gallery.</small></div><nav aria-label="Catalog views"></nav>
+<section class="top row"><strong>SERVICENOW &nbsp; / &nbsp; INDEPENDENT CATALOG</strong><a href="https://applibrary.service-now.com/ai_gallery?id=ai_gallery_view_all&amp;type=use_case&amp;view=persona&amp;tab=agents&amp;spa=1" target="_blank" rel="noopener noreferrer">AI Gallery by persona ↗</a><button id="share">Download my catalog ↓</button></section><header><section>
+<div class="row"><div><strong>NOW ASSIST &nbsp; / &nbsp; SERVICENOW OTTO</strong><h1>AI agent catalog</h1></div>
+<label class="release">Release <select id="release"><option value="brazil">Brazil</option><option value="australia">Australia</option><option value="ap3">Australia Patch 3 map</option></select></label></div>
+<div class="row"><input id="q" type="search" aria-label="Search catalog" placeholder="Search agents, use cases, tools or roles"><select id="app" aria-label="Application"><option value="">All applications</option></select><select id="type" aria-label="Agent type"><option value="">All types</option><option>Standard</option><option>Voice</option></select></div><p id="scope"></p></section></header>
+<main><div class="row" style="margin-bottom:16px"><select id="persona" aria-label="Persona" style="max-width:260px"><option value="">All personas</option></select><select id="workflow" aria-label="Workflow"><option value="">All workflows</option></select><small>Suggested personas follow product and task context.</small></div><nav aria-label="Catalog views"></nav>
 <div id="bar"><span id="count" role="status"></span><div class="row"><button id="clear">Clear filters</button><button id="layout">List view</button><button id="new">+ Add entry</button></div></div>
 <div id="list"></div>
 <footer><a href="https://www.servicenow.com/docs/r/intelligent-experiences/ai-agent-landing-page.html">ServiceNow AI agents library ↗</a> · The AI Gallery may require sign-in. Edits and stars stay in this browser when storage is available. Download a standalone copy to keep or share your changes, including notes. <span id="warn"></span>
-<details><summary>About the source and counts</summary>Australia Patch 3 · <a href="https://github.com/vwchen/Now-Assist-AI-Agents-list">Original catalog</a>. The source headline reports 134 mapped agents and 253 total agents. The file contains 67 workflows, 125 mapped agent appearances and 124 unmapped entries. Each appearance is preserved in source order. Unspecified means the source has a blank application name. This independent directory does not indicate licensing or availability on your instance.</details></footer></main>
-<dialog><form><h2>Customize entry</h2><label>Name<input name="title" required maxlength="300"></label><label>Application<input name="app" list="apps"></label><datalist id="apps"></datalist><label>Type<select name="kind"><option>Workflow</option><option>Standard</option><option>🎙 Voice</option></select></label><label>Workflow<select name="parent"><option value="">Unmapped</option></select></label><label>Description<textarea rows="5" name="desc"></textarea></label><label>Personal notes<textarea rows="3" name="notes"></textarea></label><div class="row"><button class="primary">Save changes</button><button type="button" id="cancel">Cancel</button><button type="button" id="restore">Restore original</button></div></form></dialog>
+<details><summary>About the source and counts</summary>Documentation from ServiceNow, Inc. Brazil and Australia indexes include pages with role tables. Use cases reflect example tasks and tools. Each original map entry retains its source order. Australia Patch 3 · <a href="https://github.com/vwchen/Now-Assist-AI-Agents-list">Original catalog</a>. The source headline reports 134 mapped agents and 253 total agents. The file contains 67 workflows, 125 mapped agent appearances and 124 unmapped entries. Each appearance is preserved in source order. Unspecified means the source has a blank application name. This independent directory does not indicate licensing or availability on your instance.</details></footer></main>
+<dialog><form><h2>Customize entry</h2><label>Name<input name="title" required maxlength="300"></label><label>Application<input name="app" list="apps"></label><datalist id="apps"></datalist><label>Type<select name="kind"><option>Workflow</option><option>Standard</option><option>🎙 Voice</option></select></label><label>Workflow<select name="parent"><option value="">Unmapped</option></select></label><label>Description<textarea rows="5" name="desc"></textarea></label><label>Custom use case<textarea name="use"></textarea></label><label>Personal notes<textarea rows="3" name="notes"></textarea></label><div class="row"><button class="primary">Save changes</button><button type="button" id="cancel">Cancel</button><button type="button" id="restore">Restore original</button></div></form></dialog>
 <script type="application/json" id="refs">DOC_DATA</script>
 <script type="application/json" id="source">CATALOG_DATA</script>
 <script type="application/json" id="custom">{}</script>
@@ -64,6 +81,17 @@ function el(tag,text,into,fn){
 const wf=r=>r.kind==='Workflow', children=i=>rows.filter(r=>r.parent===i),star=i=>state.stars.includes(i)
 const docs=JSON.parse($('#refs').textContent)
 const examples={
+ 'csm-crm-remediation-agent-ai-agent':'Check whether the verified fix for a customer case can be performed using available actions.',
+ 'csm-crm-specialist-resolver-ai-agent':'Route an unresolved case to the specialist best suited to diagnose the issue.',
+ 'inth-x-x-tweet-management-ai-agent':'Publish an approved service update on X from ServiceNow.',
+ 'itsm-create-incident-with-voice-ai-voice-agent':'Open an incident when a caller explicitly requests one for a laptop failure.',
+ 'itsm-manage-ticket-ai-voice-agent':'Check an existing service request during a phone call.',
+ 'itsm-password-reset-with-voice-ai-voice-agent':'Guide a caller who forgot their password through a reset.',
+ 'itsm-request-catalog-item-with-voice-ai-voice-agent':'Help a caller find a headset in the service catalog.',
+ 'itsm-submit-account-unlock-catalog-with-voice-ai-voice-agent':'Submit an unlock request for a caller locked out of their account.',
+ 'itsm-troubleshoot-outlook-issue-with-voice-ai-voice-agent':'Walk a caller through an Outlook mail delivery issue.',
+ 'plat-ai-ai-analytics-q-and-a-ai-agent':'Ask which AI capabilities are seeing the most use.',
+
  'access-acl-explainer-ai-agent':'Find out which roles, conditions and scripts control access to a table or field.',
  'cpq-quote-ai-agent':'Check catalog products, configure line items and prepare a quote document.',
  'grc-risk-suggestion-ai-agent':'Identify risks for an entity using the risk library. External research requires permission.',
@@ -106,102 +134,148 @@ const patterns={
  'Customer':/order management|customer self|case status|create case|document and visual|corrective action|work order creation|customer 360|complaint/i,
  'Sales Support Agent':/sales |cpq|opportunity|quote |meeting preparation|account search|pitch deck/i
 }
-for(const name of Object.keys(patterns))persona.add(new Option(name,name))
-persona.onchange=render
-function relevant(r){return !persona.value||patterns[persona.value].test(r.app+' '+r.title)}
-let family='ap3',filter=0
-function selectFamily(next){
- family=next;filter=0;tab=0;q.value=app.value=type.value=''
- for(const b of document.querySelectorAll('[data-src]'))b.setAttribute('aria-pressed',b.dataset.src===family)
- const base=family==='ap3'
- $('#new').hidden=!base
- $('#scope').textContent=base?'Browse the original Now Assist list and customize your copy. Open an agent to see matching documentation.':'ServiceNow Otto · Browse agent reference pages by product, role or tool. Page differences reflect documentation coverage. Check licensing and access on your instance.'
- q.placeholder=base?'Search names, descriptions or notes':'Search agents, roles and tool types'
- refresh()
+const release=$('#release'),workflow=$('#workflow')
+const baseline=new Set(docs.australia.map(r=>normalize(r.title)))
+const australia=new Map(docs.australia.map(r=>[r.id,r]))
+const brazil=new Map(docs.brazil.map(r=>[r.id,r]))
+const highlight={
+ ...examples,
+ 'cpq-advanced-field-configurator-ai-agent':'Choose the fields a buyer can fill in when configuring a product.',
+ 'cpq-advanced-rules-configurator-ai-agent':'Change the rules for selecting compatible product options.',
+ 'cpq-product-catalog-ai-agent':'Create and maintain product offerings through a conversation.',
+ 'plat-va-search-qa-agent-ai-agent':'Search for an answer when a more specialized agent cannot handle the question.',
+ 'vault-anonymization-job-scheduler-agent-ai-agent':'Schedule anonymization for records already stored on the instance.',
+ 'vault-anonymization-policy-creation-agent-ai-agent':'Define a policy for protecting personal information during anonymization.',
+ 'vault-field-access-auditor-ai-agent':'Identify which non-elevated roles can read a sensitive field.',
+ 'vault-real-time-anonymization-rta-policy-configuration-agent-ai-agent':'Configure how sensitive values should be masked in real time.',
+ 'vault-real-time-anonymization-rta-test-agent-ai-agent':'Test what a sample string looks like after anonymization.',
+ 'vault-real-time-anonymization-rta-validation-agent-ai-agent':'Check whether the selected target supports a real-time anonymization policy.'
 }
-for(const b of document.querySelectorAll('[data-src]'))b.onclick=()=>selectFamily(b.dataset.src)
-function directory(){
- const other=family==='brazil'?'australia':'brazil'
- const ids=new Set(docs[other].map(r=>r.id))
- const options=[['All references',()=>true],['Page ID absent from '+(other==='brazil'?'Brazil':'Australia'),r=>!ids.has(r.id)],['In both indexes',r=>ids.has(r.id)]]
- $('nav').replaceChildren();list.replaceChildren()
- options.forEach(([label,test],i)=>el('button',label+' · '+rows.filter(test).length,$('nav'),()=>{filter=i;directory()}).setAttribute('aria-pressed',i===filter))
- const show=rows.filter(r=>relevant(r)&&options[filter][1](r)&&(!app.value||r.app===app.value)&&(!type.value||r.kind===type.value)&&[r.title,r.app,r.roles,r.access,...r.tools,examples[r.id]].join(' ').toLowerCase().includes(q.value.trim().toLowerCase()))
- $('#count').textContent=show.length+' reference pages · Open a name for roles and tools'
- for(const r of show){
- const a=el('article','',list)
- const line=el('div','',a);line.className='row';el('b',r.kind,line);el('small',r.app,line)
- const d=el('details','',a);el('summary',r.title,d);facts(r,d)
- if(examples[r.id])el('p',examples[r.id],a)
- el('p',r.tools.length?r.tools.join(' · '):'See agent reference for tool details',a).className='excerpt'
- reference(r,a)
- }
+const roles=[
+ [/vault|security|governance|exposure|acl explainer/i,'Security Analyst'],
+ [/hr support|human resources|tuition|hr case|employee service management|workday|successfactors/i,'HR Support Agent'],
+ [/sales|cpq|opportunity|quote |prm$|salesforce/i,'Sales Support Agent'],
+ [/it service|it operations|cmdb|monitor|observability|software distribution|aiops|service desk|asset management|incident|mid server/i,'IT Support Agent'],
+ [/customer service|customer success|field service|telecom|care team|order management|retail/i,'Customer Support Agent'],
+ [/employee experience|workplace|requestor|reservation/i,'Employee'],
+ [/financial|accounts payable|procurement|supplier|invoice|concur|oracle financial|coupa|sap /i,'Finance Ops'],
+ [/strategic portfolio|product catalog|project |enterprise architecture/i,'Product Manager'],
+ [/creator|developer|api |github|gitlab|script|application development/i,'Creator/Developer'],
+ [/spoke|connector|fabric|integration/i,'Integration specialist']
+]
+function personas(r){
+ const text=r.app+' '+r.title
+ const p=roles.find(([re])=>re.test(text))?.[1]
+ const other=Object.keys(patterns).filter(x=>patterns[x].test(text))
+ return [...new Set([p,...other].filter(Boolean))].slice(0,3).concat(!p&&!other.length?['Platform administrator']:[])
 }
+function options(field,values){
+ const old=field.value;field.length=1
+ for(const v of [...new Set(values.filter(Boolean))].sort())field.add(new Option(v,v))
+ field.value=old;if(field.selectedIndex<0)field.selectedIndex=0
+}
+let family,archive
 function refresh(){
- rows=Array.from({length:state.next},(_,i)=>({...original[i],...state.changes[i],i})).filter(r=>r.title)
- if(family!=='ap3')rows=docs[family]
- const old=app.value
- app.length=1;$('#apps').replaceChildren()
- for(const a of [...new Set(rows.map(r=>r.app||'Unspecified'))].sort()){
- app.add(new Option(a,a));$('#apps').append(new Option(a,a))}
- app.value=old; if(app.selectedIndex<0)app.selectedIndex=0
+ family=release.value
+ archive=Array.from({length:state.next},(_,i)=>({...original[i],...state.changes[i],i})).filter(r=>r.title)
+ const custom=archive.filter(r=>r.i>=original.length)
+ rows=family==='ap3'?archive:docs[family].map(source=>{
+ const i=family+'.'+source.id
+ const fresh=family==='brazil'&&!australia.has(source.id)&&!baseline.has(normalize(source.title))
+ return {...source,...state.changes[i],i,fresh,source}
+ }).concat(custom)
+ for(const r of rows){
+ r.people=personas(r)
+ r.work=[...new Set([...(r.flows||[]),archive.find(w=>w.i===r.parent)?.title,wf(r)?r.title:null].filter(Boolean))]
+ r.uses=r.use?[r.use]:[highlight[r.id],...(r.actions||[])].filter(Boolean)
+ if(!r.uses.length)r.uses=r.work.length?r.work:[r.title.replace(/ AI (voice )?agent$/i,'')]
+ r.search=[r.title,r.app,r.desc,r.notes,r.roles,r.access,r.tools,...r.people,...r.work,...r.uses].join(' ').toLowerCase()
+ }
+ options(app,rows.map(r=>r.app||'Unspecified'))
+ options(persona,rows.flatMap(r=>r.people))
+ options(workflow,rows.flatMap(r=>r.work))
+ $('#scope').textContent=family==='brazil'?'New in Brazil highlights '+rows.filter(r=>r.fresh).length+' agent references absent by both page ID and name from the Australia index. This compares documentation, not launch dates.':family==='ap3'?'Original workflow map with all repeated appearances preserved. Related references are matched by name.':'Australia agent references. Switch release to compare with Brazil.'
  render()
 }
+function heading(node,title,body){el('h4',title,node);el('p',body,node)}
+function detail(r,d){
+ const i=r.i
+ heading(d,'Description',r.desc||'No description added.')
+ heading(d,'Suggested personas',r.people.join(' · '))
+ el('h4','Use cases and actions',d)
+ const ul=el('ul','',d)
+ for(const task of r.uses)el('li',task,ul)
+ if(r.work.length){
+ el('h4','Associated workflows',d)
+ for(const w of r.work)el('button',w,d,()=>{tab=0;q.value=app.value=persona.value=type.value='';workflow.value=w;render();window.scrollTo(0,0)})
+ }else heading(d,'Associated workflows',r.source?'No named workflow in this reference.':'No mapping in the source list.')
+ if(wf(r))for(const child of children(i)){heading(d,child.title,child.desc)}
+ if(r.notes)heading(d,'My notes',r.notes)
+ if(r.source){
+ facts(r,d)
+ el('h4','ServiceNow documentation',d)
+ reference(r,d)
+ const other=(family==='brazil'?australia:brazil).get(r.id)
+ if(other)reference(other,d)
+ const page=el('a','Open current product docs ↗',d)
+ page.href='https://www.servicenow.com/docs/r/intelligent-experiences/'+encodeURIComponent(r.id)+'.html'
+ page.target='_blank';page.rel='noopener noreferrer'
+ }else{
+ const matches=byName.get(normalize(original[i]?.title||r.title))||[]
+ for(const ref of matches)reference(ref,d)
+ if(!matches.length)el('a','ServiceNow AI agents library ↗',d).href='https://www.servicenow.com/docs/r/intelligent-experiences/ai-agent-landing-page.html'
+ }
+}
 function render(){
- if(family!=='ap3')return directory()
- const views=[['All',()=>true],['Workflows',wf],['Mapped agents',r=>r.parent!=null],['Unmapped agents',r=>!wf(r)&&r.parent==null],['★ Saved',r=>star(r.i)],['Customized',r=>!!state.changes[r.i]]]
+ const views=[['All',()=>true],[family==='brazil'?'New in Brazil':'Workflows',r=>family==='brazil'?r.fresh:family==='ap3'?wf(r):r.work.length],['With workflow',r=>r.work.length],['No workflow listed',r=>!r.work.length],['★ Saved',r=>star(r.i)],['Customized',r=>!!state.changes[r.i]]]
  $('nav').replaceChildren()
- views.forEach(([name,test],i)=>el('button',name+'  '+rows.filter(test).length,$('nav'),()=>{tab=i;if(i===1)type.value='';render()}).setAttribute('aria-pressed',i===tab))
- const match=r=>(!type.value||r.kind.includes(type.value))&&[r.title,r.app,r.desc,r.notes,r.kind].join(' ').toLowerCase().includes(q.value.trim().toLowerCase())
- const show=rows.filter(r=>relevant(r)&&views[tab][1](r)&&(!app.value||app.value===(r.app||'Unspecified'))&&(match(r)||(wf(r)&&children(r.i).some(match))))
- $('#count').textContent=show.length?show.length+' entries · Select a name for details':'No matches. Clear filters or try another search.'
+ const search=q.value.trim().toLowerCase()
+ const filtered=rows.filter(r=>(!persona.value||r.people.includes(persona.value))&&(!workflow.value||r.work.includes(workflow.value))&&(!app.value||app.value===(r.app||'Unspecified'))&&(!type.value||r.kind.includes(type.value))&&r.search.includes(search))
+ views.forEach(([name,test],i)=>{
+ if(i===1&&family==='australia')return
+ el('button',name+'  '+filtered.filter(test).length,$('nav'),()=>{tab=i;render()}).setAttribute('aria-pressed',i===tab)
+ })
+ const show=filtered.filter(views[tab][1])
+ $('#count').textContent=show.length?show.length+' results · Select a name for details':'No matches. Try clearing filters.'
  list.replaceChildren()
  for(const r of show){
  const i=r.i,a=el('article','',list),line=el('div','',a);line.className='row'
  el('b',r.kind,line).className=wf(r)?'w':''
- el('small',wf(r)?children(i).length+' mapped':r.parent==null?'Unmapped':'Mapped',line)
+ if(r.fresh)el('b','New in Brazil',line).className='fresh'
+ else if(r.work.length)el('small',r.work.length+' workflow'+(r.work.length===1?'':'s'),line)
  const btn=el('button',star(i)?'★':'☆',line,()=>{state.stars=star(i)?state.stars.filter(x=>x!==i):state.stars.concat(i);save()})
  btn.className='star';btn.setAttribute('aria-label',(star(i)?'Unsave ':'Save ')+r.title)
  el('small',r.app||'Unspecified',a)
- const d=el('details','',a);el('summary',r.title,d);el('p',r.desc,d)
- if(original[i]&&!wf(r)){
- const matches=byName.get(normalize(original[i].title))||[]
- if(matches.length){
- el('h4','Related references by original name',d)
- for(const ref of matches){reference(ref,d);el('p',ref.title+' · '+ref.app,d);facts(ref,d)}
- }}
- if(r.notes)el('p','Notes · '+r.notes,d)
- const related=wf(r)?children(i):rows.filter(x=>x.i===r.parent)
- if(related.length)el('h4',wf(r)?'Mapped agents':'Parent workflow',d)
- for(const x of related){el('b',x.kind,d);el('h4',x.title,d);el('p',x.desc,d)
- if(original[x.i]&&!wf(x)){
- for(const doc of byName.get(normalize(original[x.i].title))||[])reference(doc,d)
- }
- el('button','Customize entry',d,()=>edit(x))}
+ const d=el('details','',a);el('summary',r.title,d)
+ d.ontoggle=()=>{if(d.open&&d.childElementCount===1)detail(r,d)}
  el('p',r.desc,a).className='excerpt'
+ el('small',r.people.join(' · '),a).className='people'
  el('button',state.changes[i]?'Edit customization':'Customize',a,()=>edit(r)).className='edit'
  }
 }
-
+release.onchange=()=>{tab=0;q.value=app.value=persona.value=workflow.value=type.value='';refresh()}
+workflow.onchange=persona.onchange=render
 function edit(r){
  editing=r.i
- for(const k of ['title','app','desc','kind','notes'])f[k].value=r[k]??''
+ for(const k of ['title','app','desc','kind','notes','use'])f[k].value=r[k]??''
+ if(r.kind==='Voice')f.kind.value='🎙 Voice'
+ f.parent.closest('label').hidden=!!r.source
  f.kind.disabled=editing!=null
  f.parent.length=1
- for(const w of rows.filter(wf))f.parent.add(new Option(w.title,w.i))
+ for(const w of archive.filter(wf))f.parent.add(new Option(w.title,w.i))
  f.parent.value=r.parent??''
  f.kind.onchange=()=>{f.parent.disabled=f.kind.value==='Workflow'}
  f.kind.onchange()
  $('#restore').hidden=!state.changes[editing]
- $('#restore').textContent=original[editing]?'Restore original':'Remove added entry'
- $('#restore').disabled=editing!=null&&children(editing).length>0&&!original[editing]
+ $('#restore').textContent=(typeof editing==='string'||original[editing])?'Restore original':'Remove added entry'
+ $('#restore').disabled=editing!=null&&children(editing).length>0&&typeof editing==="number"&&!original[editing]
  dialog.showModal()
 }
 $('form').onsubmit=e=>{
  e.preventDefault()
  if(!f.title.value.trim())return
  const i=editing??state.next++
- state.changes[i]={title:f.title.value,app:f.app.value,kind:f.kind.value,parent:f.parent.disabled||!f.parent.value?null:Number(f.parent.value),desc:f.desc.value,notes:f.notes.value}
+ state.changes[i]={title:f.title.value,app:f.app.value,use:f.use.value,kind:typeof editing==='string'?rows.find(x=>x.i===editing).kind:f.kind.value,parent:f.parent.disabled||!f.parent.value?null:Number(f.parent.value),desc:f.desc.value,notes:f.notes.value}
  dialog.close();tab=5;reset()
 }
 $('#restore').onclick=()=>{
@@ -210,19 +284,19 @@ $('#restore').onclick=()=>{
 }
 $('#cancel').onclick=()=>dialog.close()
 $('#new').onclick=()=>edit({kind:'Standard'})
-function reset(){persona.value=q.value=type.value=app.value='';save();window.scrollTo(0,0)}
-$('#clear').onclick=()=>{filter=0;tab=0;reset()}
+function reset(){workflow.value=persona.value=q.value=type.value=app.value='';save();window.scrollTo(0,0)}
+$('#clear').onclick=()=>{tab=0;reset()}
 $('#layout').onclick=e=>{e.target.textContent=list.classList.toggle('compact')?'Card view':'List view'}
 q.oninput=app.onchange=type.onchange=render
 $('#share').onclick=()=>{
  const doc=document.documentElement.cloneNode(true)
  for(const s of ['#list','nav','#apps','#count','#warn'])doc.querySelector(s).replaceChildren()
- for(const s of ['#app','[name=parent]'])doc.querySelector(s).length=1
+ for(const s of ['#app','#workflow','#persona','[name=parent]'])doc.querySelector(s).length=1
  doc.querySelector('form').reset();doc.querySelector('#list').className='';doc.querySelector('#layout').textContent='List view'
  doc.querySelector('#custom').textContent=JSON.stringify({...state,id:Date.now()}).replaceAll('<','\\u003c')
  const link=document.createElement('a')
  link.href=URL.createObjectURL(new Blob(['<!doctype html>',doc.outerHTML],{type:'text/html;charset=utf-8'}))
  link.download='now-assist-catalog.html';link.click();setTimeout(()=>URL.revokeObjectURL(link.href),30000)
 }
-selectFamily('ap3')
+refresh()
 </script></html>
