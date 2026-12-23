@@ -1,6 +1,6 @@
 # Now Assist partner workshop
 
-[Download the interactive catalog](https://github.com/leeonpassi/Now-Assist-AI-Agents-list/releases/latest/download/index.html) and open it in a browser. The single HTML file works offline.
+[Open the interactive catalog](https://leeonpassi.github.io/Now-Assist-AI-Agents-list/) in your browser. For offline workshops, [download the HTML file](https://github.com/leeonpassi/Now-Assist-AI-Agents-list/releases/latest/download/index.html).
 
 Choose IT operations, change risk, customer service, cybersecurity, employee service, AI governance or IT visibility. Start with the buyer’s question, explore three suggested workflows and agree on a measure of success. Combine selections across topics and download a Markdown workshop brief with partner, customer and platform-owner next steps.
 
